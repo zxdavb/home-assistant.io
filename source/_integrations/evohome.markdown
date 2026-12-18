@@ -60,6 +60,11 @@ TCC systems are implemented as a _location_, which consists of 1-12 _zones_ and,
 - The system location (for example, a house) is used for operating modes such as **Auto**, **AutoWithEco**, and **Away**.
 - Heating zones (for example, rooms) are used for the target temperature.
 
+In Home Assistant, each location has a controller device, named after the location.
+Each zone, and the DHW controller if present, has its own device that is connected through the controller device.
+Each device has the entities described below, and its **Button** entity is named **Reset**.
+If you rename a zone in TCC, its device is renamed too, unless you have given the device a name in Home Assistant.
+
 ### Evohome
 
 Each heating zone is represented as a **Climate** entity that exposes the zone's operating mode, current temperature, and setpoint. Due to limitations with the vendor's public API, there is no cooling functionality.
